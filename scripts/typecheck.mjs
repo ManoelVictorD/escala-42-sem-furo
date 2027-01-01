@@ -17,7 +17,7 @@ if (!Array.isArray(dominio.FRENTES_SEMENTE) || dominio.FRENTES_SEMENTE.length !=
   problemas.push("FRENTES_SEMENTE nao tem as 6 frentes");
 }
 if (!Array.isArray(dominio.SETORES) || !dominio.SETORES.length) problemas.push("SETORES vazio");
-if (dominio.FONTE?.aindaNaoEhLei !== true) problemas.push("FONTE.aindaNaoEhLei nao e true");
+if (dominio.FONTE?.aindaNaoEhLei !== false) problemas.push("FONTE.aindaNaoEhLei nao e false (transicao vigente)");
 if (typeof dominio.FONTE?.registradoEm !== "string") problemas.push("FONTE.registradoEm nao e texto");
 const estado = servidor.criarEstado();
 if (!(estado.tenants instanceof Map)) problemas.push("criarEstado().tenants nao e Map");
