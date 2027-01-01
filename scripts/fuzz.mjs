@@ -10,7 +10,7 @@ for (let i = 0; i < 2000; i += 1) {
     atendePublico: rnd() > 0.5, fornecedorExterno: rnd() > 0.5,
   };
   const mapa = mapaFiscalizacao(perfil);
-  if (mapa.aindaNaoEhLei !== true) throw new Error("mapa fingiu lei vigente");
+  if (mapa.aindaNaoEhLei !== false) throw new Error("mapa negou transicao vigente");
   if (perfil.setor !== "telecomunicacoes" && perfil.cenario !== "nao-avanca"
       && mapa.autoridadeConfirmadaNaFonte) throw new Error("autoridade inventada");
   const obs = derivarObrigacoes(perfil, FRENTES_SEMENTE, "2026-12-22");

@@ -7,9 +7,9 @@ const casos = [
   ["encerrado vira critica", urgencia("2027-01-18", "2027-01-20").nivel === "encerrado"],
   ["setor sem nome ganha fiscalizador confirmado",
     mapaFiscalizacao(base).autoridadeConfirmadaNaFonte === false],
-  ["substitutivo vira lei vigente", mapaFiscalizacao(base).aindaNaoEhLei === true],
-  ["alerta de tramitacao some apos a votacao",
-    alertasTramitacao("2026-12-22")[0].tipo === "votacao-passou-conferir-resultado"],
+  ["transicao vigente some do mapa", mapaFiscalizacao(base).aindaNaoEhLei === false],
+  ["alerta da transicao some perto do fim das 42 horas",
+    alertasTramitacao("2027-11-20")[0].tipo === "transicao-proxima"],
   ["alerta de vencida some", alertas(
     [{ id: "1", titulo: "A", prazo: "2026-12-01", responsavel: "DPO", status: "aberta" }],
     "2026-12-22").some((a) => a.tipo === "vencida")],
