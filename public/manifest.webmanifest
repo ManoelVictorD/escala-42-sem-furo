@@ -42,14 +42,14 @@
   ],
   "screenshots": [
     {
-      "src": "screenshots/quem-fiscaliza-desktop.jpg",
+      "src": "screenshots/escala-42-desktop.jpg",
       "sizes": "1280x800",
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "Mapa de jurisdição no computador"
     },
     {
-      "src": "screenshots/quem-fiscaliza-mobile.jpg",
+      "src": "screenshots/escala-42-mobile.jpg",
       "sizes": "390x844",
       "type": "image/jpeg",
       "form_factor": "narrow",
