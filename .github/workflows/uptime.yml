@@ -1,4 +1,4 @@
-# Uptime do Pages da Quem Fiscaliza a IA (baseline A28, gratuito): check
+# Uptime do Pages da Escala 42 Sem Furo (baseline A28, gratuito): check
 # agendado de hora em hora; falha abre uma issue de alerta, sem duplicar.
 name: Monitoramento (uptime)
 on:
@@ -19,18 +19,18 @@ jobs:
     steps:
       - name: Health-check do site publicado
         run: |
-          code=$(curl -s -o /tmp/quem-fiscaliza.html -w "%{http_code}" --max-time 15 https://manoelvictord.github.io/escala-42-sem-furo/)
+          code=$(curl -s -o /tmp/escala-42.html -w "%{http_code}" --max-time 15 https://manoelvictord.github.io/escala-42-sem-furo/)
           echo "Pages: HTTP $code"
           test "$code" = "200"
-          grep -q "Quem Fiscaliza a IA" /tmp/quem-fiscaliza.html
-          grep -q "Content-Security-Policy" /tmp/quem-fiscaliza.html
+          grep -q "Escala 42 Sem Furo" /tmp/escala-42.html
+          grep -q "Content-Security-Policy" /tmp/escala-42.html
           echo "uptime OK: 200 com titulo e CSP"
       - name: Abrir issue de alerta se caiu
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          titulo="Monitoramento: Quem Fiscaliza a IA fora do ar"
+          titulo="Monitoramento: Escala 42 Sem Furo fora do ar"
           abertas=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "$titulo in:title state:open" --json number --jq 'length')
           if [ "$abertas" = "0" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "O health-check horario do Pages falhou. Ver o run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Fechar quando o site voltar."
